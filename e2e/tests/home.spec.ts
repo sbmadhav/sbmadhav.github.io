@@ -73,7 +73,7 @@ test.describe('Home page', () => {
 
   test('Projects and writing: four links to my own work, the outside one in a new tab', async ({ page, request }) => {
     await page.goto('/');
-    const cards = page.locator('#projects a.proj');
+    const cards = page.locator('#projects .grid4 a.proj');
     expect(await cards.evaluateAll(as => as.map(a => a.getAttribute('href')))).toEqual(['/state-of-voice-agents/', 'https://learnvedicmath.com/', '#games', '/design-system/']);
     const out = page.locator('#projects a.proj[href="https://learnvedicmath.com/"]');
     await expect(out).toHaveAttribute('target', '_blank');
@@ -84,6 +84,20 @@ test.describe('Home page', () => {
     await expect(page.locator('a[href*="/vedic-math"]')).toHaveCount(0);
     await page.locator('#projects a.proj[href="#games"]').click();
     await expect(page.locator('#games')).toBeInViewport();
+  });
+
+  test('In the works: Word Chain, Call Santa and Ceyarkai Kural; only the public repo is a link', async ({ page }) => {
+    await page.goto('/');
+    const cards = page.locator('#projects .grid3 .proj');
+    expect(await cards.locator('h3').allTextContents()).toEqual(['Word Chain', 'Call Santa', 'Ceyarkai Kural']);
+    await expect(page.locator('#projects .grid3 a')).toHaveCount(1);
+    const repo = page.locator('#projects .grid3 a.proj');
+    await expect(repo).toHaveAttribute('href', 'https://github.com/sbmadhav/ceyarkai-kural');
+    await expect(repo).toHaveAttribute('target', '_blank');
+    await expect(repo).toHaveAttribute('rel', /noopener/);
+    await expect(repo).toContainText('(opens in a new tab)');
+    await expect(cards.nth(0).locator('.soon .pro')).toHaveText('Android app, in development');
+    await expect(cards.nth(1).locator('.soon .pro')).toHaveText('Voice agent, in development');
   });
 
   test('What I believe: four views, marked as my own, linked to the demo and the report', async ({ page }) => {
@@ -106,6 +120,7 @@ test.describe('Home page', () => {
     await page.goto('/?kid');
     await expect(page.locator('#projects h2 .kid')).toHaveText('Things I made');
     await expect(page.locator('#projects h2 .pro')).toBeHidden();
+    await expect(page.locator('#in-the-works .kid')).toHaveText('Coming soon');
     await expect(page.locator('#views .beliefs p.kid').first()).toBeVisible();
     await expect(page.locator('#views .beliefs p.pro').first()).toBeHidden();
     await expect(page.locator('#games p.kid')).toBeVisible();
