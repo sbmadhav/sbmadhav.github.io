@@ -50,7 +50,7 @@ SCRIPTS = ["assets/app.js", "assets/explore.js", "assets/analytics.js"]
 # and the /design-system/v/<version>/ links in the pages, run `python3 site-build.py --compose`, review the diff.
 DS_VERSION = "2.1.0"
 DS_DIR = ROOT / "scripts" / "design-system"
-HEADER_PAGES = ["index.html", "404.html"]
+HEADER_PAGES = ["index.html", "404.html", "word-chain/index.html"]
 
 h = lambda b: hashlib.sha256(b).hexdigest()[:10]
 

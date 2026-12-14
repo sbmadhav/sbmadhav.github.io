@@ -7,6 +7,7 @@ Personal site of Madhav Srinivasan, served by GitHub Pages at [sbmadhav.com](htt
 | Path | What it is | Source |
 |---|---|---|
 | `/` | Home: what I do, career journey, projects and writing, ideas, and the games (Brain Lab, Bug Hunt, Design Lab) | `index.html`, `assets/app.js` |
+| `/word-chain/` | Promo page for Word Chain, the voice word game in development, with a typed chain to play against Bolt | `word-chain/index.html` |
 | `/design-system/` | Tokens, type, components and guidelines behind every page | the [`design-system`](https://github.com/sbmadhav/design-system) repo, served under this domain |
 | `/state-of-voice-agents/` | Report on conversational voice AI in healthcare and banking | the [`state-of-voice-agents`](https://github.com/sbmadhav/state-of-voice-agents) repo, served under this domain |
 

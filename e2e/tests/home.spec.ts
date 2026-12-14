@@ -86,19 +86,22 @@ test.describe('Home page', () => {
     await expect(page.locator('#games')).toBeInViewport();
   });
 
-  test('In the works: Word Chain, Call Santa and Ceyarkai Kural; the two public ones are links', async ({ page }) => {
+  test('In the works: Word Chain, Call Santa and Ceyarkai Kural, each a link', async ({ page, request }) => {
     await page.goto('/');
-    const cards = page.locator('#projects .grid3 .proj');
+    const cards = page.locator('#projects .grid3 a.proj');
     expect(await cards.locator('h3').allTextContents()).toEqual(['Word Chain', 'Call Santa', 'Ceyarkai Kural']);
-    const links = page.locator('#projects .grid3 a.proj');
-    expect(await links.evaluateAll(as => as.map(a => a.getAttribute('href')))).toEqual(['https://callfromnorthpole.live/', 'https://github.com/sbmadhav/ceyarkai-kural']);
-    for (const link of await links.all()) {
+    expect(await cards.evaluateAll(as => as.map(a => a.getAttribute('href')))).toEqual(['/word-chain/', 'https://callfromnorthpole.live/', 'https://github.com/sbmadhav/ceyarkai-kural']);
+    await expect(page.locator('#projects .grid3 > *')).toHaveCount(3);
+    for (const href of ['https://callfromnorthpole.live/', 'https://github.com/sbmadhav/ceyarkai-kural']) {
+      const link = page.locator(`#projects .grid3 a.proj[href="${href}"]`);
       await expect(link).toHaveAttribute('target', '_blank');
       await expect(link).toHaveAttribute('rel', /noopener/);
       await expect(link).toContainText('(opens in a new tab)');
     }
-    await expect(page.locator('#projects .grid3 a')).toHaveCount(2);
-    await expect(cards.nth(0).locator('.soon .pro')).toHaveText('Android app, in development');
+    await expect(cards.first()).not.toHaveAttribute('target', /.*/);
+    expect((await request.get('/word-chain/')).status()).toBe(200);
+    await cards.first().click();
+    await expect(page).toHaveURL(/\/word-chain\/$/);
   });
 
   test('What I believe: four views, marked as my own, linked to the demo and the report', async ({ page }) => {
