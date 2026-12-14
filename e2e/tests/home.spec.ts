@@ -86,18 +86,19 @@ test.describe('Home page', () => {
     await expect(page.locator('#games')).toBeInViewport();
   });
 
-  test('In the works: Word Chain, Call Santa and Ceyarkai Kural; only the public repo is a link', async ({ page }) => {
+  test('In the works: Word Chain, Call Santa and Ceyarkai Kural; the two public ones are links', async ({ page }) => {
     await page.goto('/');
     const cards = page.locator('#projects .grid3 .proj');
     expect(await cards.locator('h3').allTextContents()).toEqual(['Word Chain', 'Call Santa', 'Ceyarkai Kural']);
-    await expect(page.locator('#projects .grid3 a')).toHaveCount(1);
-    const repo = page.locator('#projects .grid3 a.proj');
-    await expect(repo).toHaveAttribute('href', 'https://github.com/sbmadhav/ceyarkai-kural');
-    await expect(repo).toHaveAttribute('target', '_blank');
-    await expect(repo).toHaveAttribute('rel', /noopener/);
-    await expect(repo).toContainText('(opens in a new tab)');
+    const links = page.locator('#projects .grid3 a.proj');
+    expect(await links.evaluateAll(as => as.map(a => a.getAttribute('href')))).toEqual(['https://callfromnorthpole.live/', 'https://github.com/sbmadhav/ceyarkai-kural']);
+    for (const link of await links.all()) {
+      await expect(link).toHaveAttribute('target', '_blank');
+      await expect(link).toHaveAttribute('rel', /noopener/);
+      await expect(link).toContainText('(opens in a new tab)');
+    }
+    await expect(page.locator('#projects .grid3 a')).toHaveCount(2);
     await expect(cards.nth(0).locator('.soon .pro')).toHaveText('Android app, in development');
-    await expect(cards.nth(1).locator('.soon .pro')).toHaveText('Voice agent, in development');
   });
 
   test('What I believe: four views, marked as my own, linked to the demo and the report', async ({ page }) => {
