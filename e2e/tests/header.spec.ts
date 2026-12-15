@@ -6,6 +6,7 @@ const DS = '2.1.0';
 const PAGES = [
   { name: 'home page', path: '/', nav: 5, music: true, end: '#modeToggle' },
   { name: '404 page', path: '/no-such-page-e2e/', nav: 0, music: false, end: '#kidBtn' },
+  { name: 'Word Chain page', path: '/word-chain/', nav: 0, music: false, end: '#kidBtn' },
 ];
 
 /** The md-header block of a page's source with every slot emptied, so only the shared part is compared */

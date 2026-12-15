@@ -29,7 +29,7 @@ PINNED = ROOT / "scripts" / "design-tokens.json"
 VENDORED = {name: ROOT / "scripts/design-system" / name
             for name in ("header.html", "music.html", "compose.py", "tokens.css", "components.css", "header.js")}
 VENDORED["tokens.json"] = PINNED
-PAGES = ["index.html", "404.html"]
+PAGES = ["index.html", "404.html", "word-chain/index.html"]
 SITE = "https://sbmadhav.com/design-system"
 
 

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Chain · Madhav</title>
+<meta name="description" content="Word Chain is a word game you play out loud: each word starts with the last letter of the one before. For families on the move, fully offline. In development for Android.">
+<link rel="canonical" href="https://sbmadhav.com/word-chain/">
+<meta property="og:title" content="Word Chain: a word game you play out loud">
+<meta property="og:description" content="Each word starts with the last letter of the one before. One phone, the whole family, fully offline. In development for Android.">
+<meta property="og:url" content="https://sbmadhav.com/word-chain/">
+<meta property="og:type" content="website">
+<!-- Apply the saved color scheme (and Pause motion) before paint so there is no flash -->
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='paused')document.documentElement.classList.add('motion-paused');}catch(e){}</script>
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='14' width='48' height='40' rx='14' fill='%234FB3A6'/%3E%3Ccircle cx='24' cy='34' r='7' fill='white'/%3E%3Ccircle cx='40' cy='34' r='7' fill='white'/%3E%3Ccircle cx='25' cy='35' r='3' fill='%23151B2B'/%3E%3Ccircle cx='41' cy='35' r='3' fill='%23151B2B'/%3E%3Ccircle cx='32' cy='7' r='5' fill='%23EE7A63'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<!-- Fonts are self-hosted; tokens.css declares the faces. Preload the two that render first. -->
+<link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design-system/v/2.1.0/tokens.css" integrity="sha384-2QvPNSjyBuvR5HD9+zf4mGh/Y3re8Bu+3Srpw/wOlmEahrA4jBBMMwrARbXiG3x1" crossorigin="anonymous">
+<link rel="stylesheet" href="/design-system/v/2.1.0/components.css" integrity="sha384-NxKOYJ1bzuuRFT+ERKgD7fA1RB5H9Dgmlt6+OJpNL7OSdR4a2q9RaNmBJmKt5isb" crossorigin="anonymous">
+<style>
+  .wc-hero { padding: var(--space-section) 0 var(--space-9); }
+  .wc-hero .md-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-7); align-items: center; }
+  @media (max-width: 860px) { .wc-hero .md-wrap { grid-template-columns: 1fr; } }
+  .wc-title { font: var(--text-display-xl); letter-spacing: var(--text-display-xl-tracking); margin: var(--space-3) 0 var(--space-2); }
+  .wc-hero .md-lede { margin-bottom: var(--space-6); }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  .md-heading { margin: 0; }
+
+  /* The chain picture: word pills, the shared letter in the sun fill */
+  .chain { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2-5) var(--space-2); align-items: center; }
+  .chain li { display: inline-flex; align-items: center; gap: var(--space-2); }
+  .chain li + li::before { content: ""; width: 18px; height: 2px; background: var(--ink-muted); border-radius: var(--radius-pill); }
+  .word { display: inline-flex; align-items: center; font: 600 var(--text-card-title-size)/1 var(--display); padding: var(--space-2) var(--space-3-5); border: 2px solid var(--edge); border-radius: var(--radius-pill); background: var(--card); box-shadow: var(--shadow-ledge); }
+  .word b { color: var(--on-accent); background: var(--sun); border-radius: var(--radius-xs); padding: 0 var(--space-1); margin: 0 1px; }
+  .word.bolt-word { background: color-mix(in srgb, var(--teal) 14%, var(--card)); }
+  .hero-chain { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: var(--shadow-card); }
+  .hero-chain .md-kicker { margin-bottom: var(--space-3-5); }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-paused) .hero-chain .word { animation: pop var(--duration-slow) var(--ease-spring) both; }
+    html:not(.motion-paused) .hero-chain li:nth-child(2) .word { animation-delay: .15s; }
+    html:not(.motion-paused) .hero-chain li:nth-child(3) .word { animation-delay: .3s; }
+    html:not(.motion-paused) .hero-chain li:nth-child(4) .word { animation-delay: .45s; }
+    html:not(.motion-paused) .hero-chain li:nth-child(5) .word { animation-delay: .6s; }
+  }
+  @keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.94); } }
+
+  .sec-alt { background: color-mix(in srgb, var(--bg-alt) 72%, transparent); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4-5); }
+  @media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+  .md-card .ic { width: 48px; height: 48px; border-radius: var(--radius-md); display: grid; place-items: center; margin-bottom: var(--space-3); }
+  .md-card .ic svg { width: 26px; height: 26px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4-5); margin-top: var(--space-7); }
+  @media (max-width: 700px) { .stats { grid-template-columns: 1fr; } }
+
+  /* Try it: a typed chain against Bolt */
+  .play { display: grid; grid-template-columns: .9fr 1.1fr; gap: var(--space-7); align-items: start; }
+  @media (max-width: 860px) { .play { grid-template-columns: 1fr; } }
+  .board { position: relative; background: var(--card); border: 2px solid var(--edge); border-radius: var(--radius-xl); padding: var(--space-6); box-shadow: var(--shadow-ledge); overflow: hidden; }
+  .need { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
+  .letter { flex: none; width: 88px; height: 88px; border-radius: var(--radius-lg); display: grid; place-items: center; font: 700 3.4rem/1 var(--display); text-transform: uppercase; background: var(--sun); color: var(--on-accent); border: 2px solid var(--edge); box-shadow: var(--shadow-ledge); }
+  .need p { margin: 0; color: var(--ink-muted); }
+  .need strong { display: block; color: var(--ink); font: var(--text-card-title); letter-spacing: var(--text-card-title-tracking); }
+  .try-form { display: flex; gap: var(--space-2-5); }
+  .try-form .md-input { min-height: var(--control-height); }
+  .say { min-height: 3em; margin: var(--space-3-5) 0 0; font-weight: 700; }
+  .say.bad { color: var(--coral-strong); }
+  .say.good { color: var(--teal-strong); }
+  .board .chain { margin-top: var(--space-4); }
+  .board .word { font-size: var(--text-body-size); padding: var(--space-1-5) var(--space-3); }
+  .count { margin-top: var(--space-4); display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); color: var(--ink-muted); font-size: var(--text-small-size); }
+  .flash { position: absolute; inset: 0; background: var(--coral); opacity: 0; pointer-events: none; }
+  .flash.on { animation: flash .8s var(--ease-out); }
+  @keyframes flash { 15% { opacity: .35; } }
+  @media (prefers-reduced-motion: reduce) { .flash.on { animation: none; } }
+  html.motion-paused .flash.on { animation: none; }
+  .board.missed { border-color: var(--coral-strong); }
+  .note { color: var(--ink-muted); font-size: var(--text-small-size); margin-top: var(--space-4); }
+
+  .closing { text-align: center; }
+  .closing .md-lede { margin-left: auto; margin-right: auto; }
+  .closing .actions { justify-content: center; }
+</style>
+</head>
+<body class="md-page md-root">
+
+<a class="md-skip" href="#main">Skip to content</a>
+<!-- md-header -->
+<header class="md-header">
+  <div class="md-wrap md-header-in">
+    <a class="md-brand" href="/" aria-label="Madhav, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="40" rx="14" fill="var(--bolt-body)" stroke="var(--bolt-line)" stroke-width="3"/><circle cx="24" cy="34" r="7" fill="var(--bolt-eye)"/><circle cx="40" cy="34" r="7" fill="var(--bolt-eye)"/><circle cx="25" cy="35" r="3" fill="var(--bolt-line)"/><circle cx="41" cy="35" r="3" fill="var(--bolt-line)"/><path d="M32 14V9" stroke="var(--bolt-line)" stroke-width="3"/><circle cx="32" cy="7" r="5" fill="var(--bolt-accent)" stroke="var(--bolt-line)" stroke-width="3"/></svg><span class="md-brand-t"><!-- slot:brand -->Madhav<!-- /slot:brand --></span></a>
+    <!-- slot:nav --><!-- /slot:nav -->
+    <button type="button" class="xp-btn" id="exploreBtn" aria-label="Explore all pages"><svg class="xp-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 4 6-5M12 11l-3 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="6" cy="7" r="2.4" fill="var(--coral)"/><circle cx="12" cy="11" r="2.4" fill="var(--sun)" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="6" r="2.4" fill="var(--teal)"/><circle cx="9" cy="18" r="2.4" fill="var(--sky)"/></svg><span class="xp-lbl"><span class="pro">Explore</span><span class="kid">Star map</span></span></button>
+    <button type="button" class="md-icon-btn md-theme" id="themeBtn" aria-label="Switch color scheme" title="Switch color scheme"><svg class="md-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--sun)" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="md-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="var(--plum)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="5" r="1.2" fill="currentColor"/><circle cx="20.5" cy="9" r=".9" fill="currentColor"/></svg></button>
+    <div class="md-header-end"><!-- slot:music --><!-- /slot:music --><!-- slot:end --><button type="button" class="md-switch" id="kidBtn" role="switch" aria-checked="false" aria-label="Kid mode"><span>Kid mode</span><span class="md-track" aria-hidden="true"><span class="md-knob"></span></span></button><!-- /slot:end --></div>
+  </div>
+</header>
+<!-- /md-header -->
+<main id="main" tabindex="-1">
+  <section class="wc-hero">
+    <div class="md-wrap">
+      <div>
+        <span class="md-tag md-tag--plum"><span class="pro">In development</span><span class="kid">Coming soon</span></span>
+        <h1 class="wc-title">Word Chain</h1>
+        <p class="md-lede"><span class="pro">A word game you play out loud. Each word starts with the last letter of the one before. Made for a parent and child sharing one phone: in the car, at the gate, on the train.</span><span class="kid">Say a word. The next word has to start with its last letter. How long can your family keep the chain going?</span></p>
+        <div class="actions">
+          <a class="md-btn md-btn--primary" href="#try"><span class="pro">Try a chain with Bolt</span><span class="kid">Play with Bolt</span></a>
+          <a class="md-btn" href="#how"><span class="pro">How it works</span><span class="kid">How it works</span></a>
+        </div>
+      </div>
+      <div class="hero-chain" aria-label="An example chain: apple, elephant, tiger, rocket, turtle">
+        <span class="md-kicker"><span class="pro">A chain in five words</span><span class="kid">Five words, one chain</span></span>
+        <ul class="chain" aria-hidden="true">
+          <li><span class="word">appl<b>e</b></span></li>
+          <li><span class="word"><b>e</b>lephan<b>t</b></span></li>
+          <li><span class="word"><b>t</b>ige<b>r</b></span></li>
+          <li><span class="word"><b>r</b>ocke<b>t</b></span></li>
+          <li><span class="word"><b>t</b>urtle</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-section sec-alt" id="how">
+    <div class="md-wrap">
+      <span class="md-tag md-tag--teal"><span class="pro">How it works</span><span class="kid">The rules</span></span>
+      <h2 class="md-heading"><span class="pro">Eyes up, phone down</span><span class="kid">No typing, just talking</span></h2>
+      <p class="md-lede"><span class="pro">The whole game is voice. Nobody passes the phone around or looks at a screen.</span><span class="kid">You play with your voice. The phone listens and keeps score.</span></p>
+      <div class="cards">
+        <article class="md-card">
+          <div class="ic" style="background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral-strong)"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="12" y="4" width="8" height="15" rx="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M7 15a9 9 0 0 0 18 0M16 24v4" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+          <h3><span class="pro">Voice only</span><span class="kid">Just say it</span></h3>
+          <p><span class="pro">It listens all game long, even with the screen locked, and knows who is speaking from a short voice sample each player records once.</span><span class="kid">The phone learns everyone's voice, so it knows whose turn it is.</span></p>
+        </article>
+        <article class="md-card">
+          <div class="ic" style="background:color-mix(in srgb,var(--teal) 18%,transparent);color:var(--teal-strong)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4l10 4v7c0 6.5-4.3 11-10 13C10.3 26 6 21.5 6 15V8z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M11.5 16l3.2 3.2L21 13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+          <h3><span class="pro">A quiet referee</span><span class="kid">A fair referee</span></h3>
+          <p><span class="pro">It remembers every word said, flags a repeat with a sound and a red flash, explains what a word means and settles spelling arguments.</span><span class="kid">Say a word twice and it beeps! It can also tell you what a word means.</span></p>
+        </article>
+        <article class="md-card">
+          <div class="ic" style="background:color-mix(in srgb,var(--plum) 18%,transparent);color:var(--plum-strong)"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="11" r="4.4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M8.5 26c0-4.4 3.2-7.6 7.5-7.6s7.5 3.2 7.5 7.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><circle cx="6" cy="14" r="2.8" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="26" cy="14" r="2.8" fill="none" stroke="currentColor" stroke-width="2.2"/></svg></div>
+          <h3><span class="pro">Ways to play</span><span class="kid">Play your way</span></h3>
+          <p><span class="pro">Versus with lives for 2 to 6 players, co-op where the family builds one chain against its best, or solo against the computer.</span><span class="kid">Race each other, team up as a family, or play against the phone.</span></p>
+        </article>
+        <article class="md-card">
+          <div class="ic" style="background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky-strong)"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 13l10-8 10 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 20c4 0 4 3 8 3s4-3 8-3 4 3 8 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M4 26c4 0 4 3 8 3s4-3 8-3 4 3 8 3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".5"/></svg></div>
+          <h3><span class="pro">Offline and private</span><span class="kid">Works on a plane</span></h3>
+          <p><span class="pro">Speech recognition, voice matching and the referee all run on the phone. No account, no server, no analytics, and it works in airplane mode.</span><span class="kid">No internet needed, and nothing you say leaves the phone.</span></p>
+        </article>
+      </div>
+      <div class="stats">
+        <div class="md-stat"><div class="md-kicker"><span class="pro">Players</span><span class="kid">Players</span></div><div class="md-value">1 to 6</div><p><span class="pro">On one phone</span><span class="kid">One phone for everyone</span></p></div>
+        <div class="md-stat"><div class="md-kicker"><span class="pro">Accounts</span><span class="kid">Sign-ups</span></div><div class="md-value">0</div><p><span class="pro">Nothing to sign up for</span><span class="kid">Just open it and play</span></p></div>
+        <div class="md-stat"><div class="md-kicker"><span class="pro">Network</span><span class="kid">Internet</span></div><div class="md-value"><span class="pro">Offline</span><span class="kid">None</span></div><p><span class="pro">Everything runs on the device</span><span class="kid">Play anywhere</span></p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-section" id="try">
+    <div class="md-wrap play">
+      <div>
+        <span class="md-tag md-tag--coral"><span class="pro">Try it</span><span class="kid">Your turn</span></span>
+        <h2 class="md-heading"><span class="pro">A quick chain with Bolt</span><span class="kid">Beat Bolt!</span></h2>
+        <p class="md-lede"><span class="pro">Type a word that starts with the letter shown. Bolt answers with one of his own. A repeat or a wrong first letter gets the red flash, like in the app.</span><span class="kid">Type a word that starts with the big letter. Then Bolt takes a turn. Don't say the same word twice!</span></p>
+        <p class="note"><span class="pro">This demo takes your word for it. The app checks words against its own dictionary and you say them out loud.</span><span class="kid">In the real game you say the words out loud.</span></p>
+      </div>
+      <div class="board" id="board">
+        <div class="flash" id="flash"></div>
+        <div class="need">
+          <div class="letter" id="letter" aria-hidden="true">a</div>
+          <p><span class="pro">Your word starts with</span><span class="kid">Start your word with</span> <strong id="needText">A</strong></p>
+        </div>
+        <form class="try-form" id="tryForm" autocomplete="off">
+          <label class="md-sr-only" for="tryWord">Your word</label>
+          <input class="md-input" id="tryWord" name="word" type="text" inputmode="text" autocapitalize="off" spellcheck="false" maxlength="24" placeholder="apple">
+          <button class="md-btn md-btn--primary" type="submit"><span class="pro">Play</span><span class="kid">Go!</span></button>
+        </form>
+        <p class="say" id="say" role="status" aria-live="polite"></p>
+        <ol class="chain" id="chain" aria-label="Words so far"></ol>
+        <div class="count"><span><span class="pro">Chain length</span><span class="kid">Words</span>: <b id="len">0</b></span><button class="md-btn md-btn--sm" type="button" id="restart"><span class="pro">Start over</span><span class="kid">New game</span></button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-section sec-alt closing">
+    <div class="md-wrap">
+      <span class="md-tag md-tag--sky"><span class="pro">Status</span><span class="kid">When can I play?</span></span>
+      <h2 class="md-heading"><span class="pro">Android first, iOS later</span><span class="kid">Soon, on Android phones</span></h2>
+      <p class="md-lede"><span class="pro">The design is done and the build is under way: a React Native app with on-device speech recognition and game rules in plain TypeScript. Nothing is released yet.</span><span class="kid">I'm still building it. It will come to Android phones first, then iPhones.</span></p>
+      <div class="actions">
+        <a class="md-btn md-btn--primary" href="/#projects"><span class="pro">See my other projects</span><span class="kid">See what else I made</span></a>
+        <a class="md-btn" href="/"><span class="pro">Go to the home page</span><span class="kid">Fly home</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  // Color scheme: the sun/moon button in the header is run by the design system's header.js
+  // Kid mode: shared with the home page through the same storage key
+  const kidBtn = document.getElementById('kidBtn');
+  const setKid = on => { document.body.classList.toggle('kidmode', on); kidBtn.setAttribute('aria-checked', String(on)); store.set('kidmode', on ? '1' : '0'); };
+  kidBtn.addEventListener('click', () => setKid(!document.body.classList.contains('kidmode')));
+  setKid(new URLSearchParams(location.search).has('kid') || store.get('kidmode') === '1');
+
+  // Try it: the player types a word, Bolt answers from a small list. No dictionary: any 2+ letter word is taken.
+  const BOLT = {
+    a: ['anchor', 'acorn', 'actor', 'arrow', 'ant', 'apple'], b: ['bear', 'boat', 'bridge', 'button', 'blanket', 'banana'],
+    c: ['comet', 'castle', 'cloud', 'camel', 'carrot', 'candle'], d: ['dragon', 'drum', 'desert', 'dolphin', 'daisy', 'donut'],
+    e: ['eagle', 'engine', 'egg', 'elbow', 'echo', 'emerald'], f: ['forest', 'frog', 'feather', 'flute', 'fox', 'fountain'],
+    g: ['giraffe', 'garden', 'guitar', 'goat', 'galaxy', 'glove'], h: ['harbor', 'hat', 'honey', 'hammer', 'hippo', 'helmet'],
+    i: ['island', 'igloo', 'ink', 'iron', 'insect', 'icicle'], j: ['jungle', 'jelly', 'jacket', 'jar', 'jigsaw', 'journey'],
+    k: ['kite', 'kettle', 'koala', 'kayak', 'kitten', 'kingdom'], l: ['lemon', 'ladder', 'lion', 'lantern', 'lizard', 'lake'],
+    m: ['mango', 'mountain', 'moon', 'magnet', 'meadow', 'muffin'], n: ['nest', 'noodle', 'nut', 'needle', 'napkin', 'night'],
+    o: ['ocean', 'orange', 'owl', 'otter', 'onion', 'orbit'], p: ['pirate', 'pumpkin', 'pencil', 'planet', 'panda', 'puzzle'],
+    q: ['queen', 'quilt', 'quiz', 'quail', 'quarter'], r: ['rocket', 'river', 'robot', 'rainbow', 'rabbit', 'ribbon'],
+    s: ['sun', 'spoon', 'star', 'snail', 'sandwich', 'saddle'], t: ['tiger', 'train', 'tulip', 'tunnel', 'turtle', 'teapot'],
+    u: ['umbrella', 'unicorn', 'uniform', 'universe', 'uncle'], v: ['violin', 'valley', 'volcano', 'vase', 'velvet', 'village'],
+    w: ['window', 'whale', 'wagon', 'walnut', 'wizard', 'waffle'], x: ['xylophone'],
+    y: ['yacht', 'yogurt', 'yarn', 'yellow', 'yak'], z: ['zebra', 'zipper', 'zoo', 'zigzag', 'zucchini', 'zero']
+  };
+  const $ = id => document.getElementById(id);
+  const board = $('board'), form = $('tryForm'), input = $('tryWord'), say = $('say'), chainEl = $('chain'), flash = $('flash');
+  const both = (pro, kid) => `<span class="pro">${pro}</span><span class="kid">${kid}</span>`;
+  let used, need, over, tracked = false;
+
+  const show = (html, tone) => { say.innerHTML = html; say.className = 'say' + (tone ? ' ' + tone : ''); };
+  const setNeed = l => { need = l; $('letter').textContent = l; $('needText').textContent = l.toUpperCase(); input.placeholder = l + '…'; };
+  const miss = html => {
+    show(html, 'bad');
+    board.classList.add('missed');
+    flash.classList.remove('on'); void flash.offsetWidth; flash.classList.add('on');
+  };
+  const add = (word, who) => {
+    used.add(word);
+    const li = document.createElement('li');
+    const span = document.createElement('span');
+    span.className = 'word' + (who === 'bolt' ? ' bolt-word' : '');
+    span.textContent = word;
+    li.append(span);
+    li.setAttribute('aria-label', (who === 'bolt' ? 'Bolt: ' : 'You: ') + word);
+    chainEl.append(li);
+    $('len').textContent = String(used.size);
+  };
+  const reset = () => {
+    used = new Set(); over = false; chainEl.textContent = ''; $('len').textContent = '0';
+    board.classList.remove('missed'); input.disabled = false;
+    setNeed('a');
+    show(both('Your turn. Start the chain with any word that begins with A.', 'You go first! Pick a word that starts with A.'));
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (over) return;
+    const word = input.value.trim().toLowerCase();
+    if (!word) return;
+    if (!/^[a-z]{2,24}$/.test(word)) return miss(both('Letters only, please, and at least two of them.', 'Just letters, please!'));
+    if (word[0] !== need) return miss(both(`That starts with ${word[0].toUpperCase()}. This one needs ${need.toUpperCase()}.`, `Oops! Your word needs to start with ${need.toUpperCase()}.`));
+    if (used.has(word)) return miss(both(`"${word}" is already in the chain. Try another.`, `"${word}" was already said! Try a new one.`));
+    board.classList.remove('missed');
+    add(word, 'you');
+    input.value = '';
+    if (!tracked && window.siteTrack) { tracked = true; window.siteTrack('word-chain/try', 'Word Chain demo: first word'); }
+    const last = word[word.length - 1];
+    const reply = (BOLT[last] || []).find(w => !used.has(w));
+    if (!reply) {
+      over = true; input.disabled = true;
+      return show(both(`Bolt has no more words that start with ${last.toUpperCase()}. You win this chain!`, `Bolt is stuck on ${last.toUpperCase()}! You win!`), 'good');
+    }
+    add(reply, 'bolt');
+    const next = reply[reply.length - 1];
+    setNeed(next);
+    show(both(`Bolt says "${reply}". Your word starts with ${next.toUpperCase()}.`, `Bolt says "${reply}"! Now you need ${next.toUpperCase()}.`), 'good');
+    input.focus();
+  });
+  $('restart').addEventListener('click', () => { reset(); input.focus(); });
+  reset();
+})();
+</script>
+<script src="/design-system/v/2.1.0/header.js" integrity="sha384-nTm0mOyr+DuwSINMZKLkdbcMopN7QpSn5ZRW0ic3Zw9gBT5c6itkwqqJaXkVhkUn" crossorigin="anonymous" defer></script>
+<script src="/assets/explore.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ import { test, expect, openExplore } from './fixtures';
 const PAGES = [
   { path: '/', repo: 'sbmadhav.github.io', title: /Home/ },
   { path: '/state-of-voice-agents/', repo: 'state-of-voice-agents', title: /Voice agents/ },
+  { path: '/word-chain/', repo: 'sbmadhav.github.io', title: /Word Chain/ },
   { path: '/design-system/', repo: 'design-system', title: /Design system/ },
 ];
 // My sites on other domains: listed with the pages, opened in a new tab, no repo mark.
