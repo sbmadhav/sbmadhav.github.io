@@ -91,7 +91,7 @@ test.describe('Skip link', () => {
 });
 
 test.describe('Narrow screens (320px) and text spacing', () => {
-  for (const path of ['/', '/no-such-page-e2e/']) {
+  for (const path of ['/', '/themes/', '/no-such-page-e2e/']) {
     test(`${path} has no horizontal scroll at 320px, with or without the text spacing override`, async ({ page }) => {
       await page.setViewportSize({ width: 320, height: 720 });
       await page.goto(path, { waitUntil: 'load' });

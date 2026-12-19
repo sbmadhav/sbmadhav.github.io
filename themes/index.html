@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Themes · Madhav</title>
+<meta name="description" content="One design system, three looks: Harbor, Kalvettu and Call Santa. Switch the theme on a live app and watch the same markup change clothes.">
+<link rel="canonical" href="https://sbmadhav.com/themes/">
+<meta property="og:title" content="Themes: one design system, three looks">
+<meta property="og:description" content="Switch the theme on a live app and watch the same markup change clothes.">
+<meta property="og:url" content="https://sbmadhav.com/themes/">
+<meta property="og:type" content="website">
+<!-- Apply the saved color scheme (and Pause motion) before paint so there is no flash -->
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t;if(localStorage.getItem('motion')==='paused')document.documentElement.classList.add('motion-paused');}catch(e){}</script>
+<meta name="theme-color" content="#F6F7F9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='8' y='14' width='48' height='40' rx='14' fill='%234FB3A6'/%3E%3Ccircle cx='24' cy='34' r='7' fill='white'/%3E%3Ccircle cx='40' cy='34' r='7' fill='white'/%3E%3Ccircle cx='25' cy='35' r='3' fill='%23151B2B'/%3E%3Ccircle cx='41' cy='35' r='3' fill='%23151B2B'/%3E%3Ccircle cx='32' cy='7' r='5' fill='%23EE7A63'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png">
+<!-- Fonts are self-hosted; tokens.css declares the faces. Preload the two that render first. -->
+<link rel="preload" href="/assets/fonts/fredoka-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/nunito-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/design-system/v/2.1.0/tokens.css" integrity="sha384-2QvPNSjyBuvR5HD9+zf4mGh/Y3re8Bu+3Srpw/wOlmEahrA4jBBMMwrARbXiG3x1" crossorigin="anonymous">
+<link rel="stylesheet" href="/design-system/v/2.1.0/components.css" integrity="sha384-NxKOYJ1bzuuRFT+ERKgD7fA1RB5H9Dgmlt6+OJpNL7OSdR4a2q9RaNmBJmKt5isb" crossorigin="anonymous">
+<!-- The headless core and its three themes (CORE_VERSION in site-build.py) -->
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/core.css" integrity="sha384-UANAOz9mGvWt2O7bVwvq98hax7EgSJhJUPXbJF44zBB8vFiphi6XDEaqOiB4NmrC" crossorigin="anonymous">
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/themes/harbor.css" integrity="sha384-nEBYH65W5lggx1f9WiLL71OHbColpx2D4WTlnkm4bvbkU++xudAACuuOCXzAFr6q" crossorigin="anonymous">
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/themes/kalvettu.css" integrity="sha384-m/jYEodgETogBr9WJ10EsiyrU0Cu8RLZ6kvFIUg66c9t6OEEWl3j8/qyIP84S5i3" crossorigin="anonymous">
+<link rel="stylesheet" href="/design-system/core/v/1.0.0/themes/santa.css" integrity="sha384-U3h4y4knPxwkJfgdGQOrnGtwn+GfLfXHTcxC2DaUu3gUJ2o7X9MtToAw2qQrxNH9" crossorigin="anonymous">
+<style>
+  .th-hero { padding: var(--space-9) 0 var(--space-6); }
+  .th-title { font: var(--text-display-l); letter-spacing: var(--text-display-l-tracking); margin: 0 0 var(--space-3); text-wrap: balance; }
+  .md-page .th-title { font: var(--text-display-l); margin-bottom: var(--space-3); }
+  .md-page .md-heading { margin-bottom: var(--space-3); }
+  .md-page .layers h3 { margin-bottom: var(--space-2); }
+  .under [hidden] { display: none; }
+  .th-hero .md-lede { margin: 0; }
+
+  /* The picker: each tile wears its own theme */
+  .picks { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3-5); margin-bottom: var(--space-5); }
+  @media (max-width: 860px) { .picks { grid-template-columns: repeat(2, 1fr); } }
+  .pick { min-width: 0; }
+  .face { box-sizing: border-box; display: flex; align-items: center; gap: var(--space-1-5); width: 100%; height: 64px; margin-bottom: var(--space-2); padding: 0 var(--space-3); border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--ds-page); color: var(--ds-text); }
+  .face-a { margin-right: auto; font: var(--ds-text-heading); line-height: 1; }
+  .face i { width: 16px; height: 16px; border-radius: var(--radius-round); }
+
+  /* The stage: an app built only from ds- classes. The picker changes two attributes on it. */
+  .stage { overflow: hidden; border: 2px solid var(--edge); border-radius: var(--radius-xl); background: var(--ds-page); box-shadow: var(--shadow-card); }
+  .stage .ds-section { padding-block: var(--ds-space-xl); }
+  .stage-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--ds-space-xl); align-items: center; padding-inline: var(--ds-space-xl); }
+  @media (max-width: 860px) { .stage-in { grid-template-columns: 1fr; gap: var(--ds-space-l); padding-inline: var(--ds-space-l); } }
+  /* The page's own heading rules must not reach into a theme */
+  .ds-root :is(h2, h3).ds-display { font: var(--ds-text-display); letter-spacing: var(--ds-tracking-heading); }
+  .ds-root :is(h2, h3).ds-heading { font: var(--ds-text-heading); letter-spacing: var(--ds-tracking-heading); }
+  .ds-root h3.ds-title { font: var(--ds-text-title); letter-spacing: normal; }
+  .ds-dialog h3.ds-heading { font: var(--ds-text-heading); letter-spacing: var(--ds-tracking-heading); }
+  .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ds-space-s); }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.motion-paused) .stage.swap > * { animation: dress var(--duration-slow) var(--ease-out); }
+  }
+  @keyframes dress { from { opacity: 0; transform: translateY(8px); } }
+
+  .under { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3) var(--space-5); margin-top: var(--space-4); }
+  .under p { margin: 0; color: var(--ink-muted); font-size: var(--text-small-size); }
+  .code { flex: 1 1 320px; box-sizing: border-box; min-width: 0; margin: 0; padding: var(--space-3) var(--space-4); overflow-x: auto; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--bg-alt); color: var(--ink); font: var(--text-code); }
+  .code b { color: var(--coral-strong); font-weight: inherit; }
+
+  /* One band per theme, each on its own ground */
+  .world { padding: var(--space-section) 0; background: var(--ds-page); }
+  .world-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: var(--space-9); align-items: center; }
+  @media (max-width: 860px) { .world-in { grid-template-columns: 1fr; gap: var(--space-7); } }
+  .world .say { max-width: 18em; color: var(--ds-link); }
+  .world p { margin: 0; }
+  .art { min-height: 90px; }
+  .art > * { display: block; max-width: 100%; }
+  .kolam { width: 224px; height: 112px; background: var(--ds-link); -webkit-mask: url(/design-system/kalvettu/motifs/kolam.svg) 0 0 / 56px 56px; mask: url(/design-system/kalvettu/motifs/kolam.svg) 0 0 / 56px 56px; }
+  .pals { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: var(--ds-space-m); }
+  .pal { padding: var(--ds-space-m); border: 1px solid var(--ds-edge); border-radius: min(var(--ds-radius-surface), 24px); background: var(--ds-page); }
+  .pal ul { display: grid; gap: var(--ds-space-s); margin: var(--ds-space-s) 0 0; padding: 0; list-style: none; font: var(--ds-text-caption); }
+  .pal li { display: flex; align-items: center; gap: var(--ds-space-s); }
+  .pal i { flex: none; width: 28px; height: 28px; border: 1px solid var(--ds-edge); border-radius: var(--radius-round); }
+  .own { display: grid; gap: var(--ds-space-s); margin: 0; }
+  .own dt { font: var(--ds-text-label); }
+  .own dd { margin: 0; font: var(--ds-text-caption); color: var(--ds-text-soft); }
+
+  .layers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4-5); margin: var(--space-7) 0; }
+  @media (max-width: 860px) { .layers { grid-template-columns: 1fr; } }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+</style>
+</head>
+<body class="md-page md-root">
+
+<a class="md-skip" href="#main">Skip to content</a>
+<!-- md-header -->
+<header class="md-header">
+  <div class="md-wrap md-header-in">
+    <a class="md-brand" href="/" aria-label="Madhav, home"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="8" y="14" width="48" height="40" rx="14" fill="var(--bolt-body)" stroke="var(--bolt-line)" stroke-width="3"/><circle cx="24" cy="34" r="7" fill="var(--bolt-eye)"/><circle cx="40" cy="34" r="7" fill="var(--bolt-eye)"/><circle cx="25" cy="35" r="3" fill="var(--bolt-line)"/><circle cx="41" cy="35" r="3" fill="var(--bolt-line)"/><path d="M32 14V9" stroke="var(--bolt-line)" stroke-width="3"/><circle cx="32" cy="7" r="5" fill="var(--bolt-accent)" stroke="var(--bolt-line)" stroke-width="3"/></svg><span class="md-brand-t"><!-- slot:brand -->Madhav<!-- /slot:brand --></span></a>
+    <!-- slot:nav --><!-- /slot:nav -->
+    <button type="button" class="xp-btn" id="exploreBtn" aria-label="Explore all pages"><svg class="xp-dots" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7l6 4 6-5M12 11l-3 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity=".55"/><circle cx="6" cy="7" r="2.4" fill="var(--coral)"/><circle cx="12" cy="11" r="2.4" fill="var(--sun)" stroke="currentColor" stroke-width="1.2"/><circle cx="18" cy="6" r="2.4" fill="var(--teal)"/><circle cx="9" cy="18" r="2.4" fill="var(--sky)"/></svg><span class="xp-lbl"><span class="pro">Explore</span><span class="kid">Star map</span></span></button>
+    <button type="button" class="md-icon-btn md-theme" id="themeBtn" aria-label="Switch color scheme" title="Switch color scheme"><svg class="md-theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="var(--sun)" stroke="currentColor" stroke-width="2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="md-theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="var(--plum)" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="17" cy="5" r="1.2" fill="currentColor"/><circle cx="20.5" cy="9" r=".9" fill="currentColor"/></svg></button>
+    <div class="md-header-end"><!-- slot:music --><!-- /slot:music --><!-- slot:end --><button type="button" class="md-switch" id="kidBtn" role="switch" aria-checked="false" aria-label="Kid mode"><span>Kid mode</span><span class="md-track" aria-hidden="true"><span class="md-knob"></span></span></button><!-- /slot:end --></div>
+  </div>
+</header>
+<!-- /md-header -->
+<main id="main" tabindex="-1">
+  <section class="th-hero">
+    <div class="md-wrap">
+      <h1 class="th-title"><span class="pro">One design system, three looks</span><span class="kid">One robot, three costumes</span></h1>
+      <p class="md-lede"><span class="pro">Below is a small working app. Pick a theme and it changes color, type, corners, shadows and spacing. Its HTML stays the same.</span><span class="kid">Pick a costume and watch the whole app get dressed up. All the buttons still work!</span></p>
+    </div>
+  </section>
+
+  <section id="try" aria-label="Try the themes">
+    <div class="md-wrap">
+      <div class="picks" role="group" aria-label="Theme" id="picks">
+        <button class="md-tile pick" type="button" value="harbor" data-words="light dark" data-names="Daybreak|Deep Space" aria-pressed="true"><span class="face ds-root" data-ds-theme="harbor" data-theme="light" data-follow="light dark" aria-hidden="true"><span class="face-a">Aa</span><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span><span class="md-tile-t">Harbor</span><span class="md-tile-s"><span class="pro">sbmadhav.com</span><span class="kid">This website</span></span></button>
+        <button class="md-tile pick" type="button" value="kalvettu" data-words="day night" data-names="Day|Night" aria-pressed="false"><span class="face ds-root" data-ds-theme="kalvettu" data-theme="day" data-follow="day night" aria-hidden="true"><span class="face-a">Aa</span><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span><span class="md-tile-t">Kalvettu</span><span class="md-tile-s"><span class="pro">Thirukkural for kids</span><span class="kid">Wise old poems</span></span></button>
+        <button class="md-tile pick" type="button" value="santa" data-words="night" data-names="Night" aria-pressed="false"><span class="face ds-root" data-ds-theme="santa" data-theme="night" data-follow="night" aria-hidden="true"><span class="face-a">Aa</span><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span><span class="md-tile-t">Call Santa</span><span class="md-tile-s"><span class="pro">callfromnorthpole.live</span><span class="kid">Ring the North Pole</span></span></button>
+        <button class="md-tile pick" type="button" value="none" data-words="" data-names="" aria-pressed="false"><span class="face ds-root" aria-hidden="true"><span class="face-a">Aa</span><i style="background:var(--ds-primary)"></i><i style="background:var(--ds-tag)"></i><i style="background:var(--ds-fill)"></i></span><span class="md-tile-t"><span class="pro">No theme</span><span class="kid">No costume</span></span><span class="md-tile-s"><span class="pro">The bare core</span><span class="kid">Just the bones</span></span></button>
+      </div>
+
+      <div class="stage ds-root" id="stage" data-ds-theme="harbor" data-theme="light">
+        <div class="ds-bar">
+          <span class="ds-bar__brand">Lantern</span>
+          <button class="ds-switch" type="button" role="switch" aria-checked="true" data-ds-toggle><span class="pro">Read aloud</span><span class="kid">Read to me</span><span class="ds-switch__track"></span></button>
+        </div>
+        <div class="ds-section stage-in">
+          <div class="ds-stack">
+            <span class="ds-tag"><span class="pro">Tonight's story</span><span class="kid">Tonight's story</span></span>
+            <h2 class="ds-display">The night the lanterns walked home</h2>
+            <p class="ds-lede">When the last shop closed, every lamp on the street stepped down from its hook and <mark class="ds-mark">went looking for the moon</mark>.</p>
+            <div class="ds-row"><button class="ds-btn ds-btn--primary" type="button" data-ds-open="story"><span class="pro">Start reading</span><span class="kid">Read it!</span></button><button class="ds-btn" type="button" data-ds-toggle aria-pressed="false"><span class="pro">Save for later</span><span class="kid">Keep it</span></button></div>
+          </div>
+          <div class="ds-card ds-stack">
+            <div class="card-top"><h3 class="ds-title"><span class="pro">Your week</span><span class="kid">My week</span></h3><span class="ds-caption" id="count" role="status">3 of 7 nights</span></div>
+            <div class="ds-progress" role="progressbar" aria-label="Nights read this week" aria-valuemin="0" aria-valuemax="7" aria-valuenow="3" id="bar"><span style="--ds-value: 43%"></span></div>
+            <div class="ds-row" role="group" aria-label="Story moods"><button class="ds-chip" type="button" data-ds-toggle aria-pressed="true"><span class="pro">Calm</span><span class="kid">Sleepy</span></button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="false"><span class="pro">Funny</span><span class="kid">Giggly</span></button><button class="ds-chip" type="button" data-ds-toggle aria-pressed="false"><span class="pro">Brave</span><span class="kid">Brave</span></button></div>
+            <div class="ds-field"><label class="ds-label" for="reader"><span class="pro">Who is listening?</span><span class="kid">Who are you?</span></label><input class="ds-input" id="reader" autocomplete="off" placeholder="Swift Otter" aria-describedby="reader-hint"><span class="ds-caption" id="reader-hint"><span class="pro">A nickname is fine. It is not saved.</span><span class="kid">Make up a funny name!</span></span></div>
+            <button class="ds-btn" type="button" id="night"><span class="pro">Add a night</span><span class="kid">One more night!</span></button>
+          </div>
+        </div>
+        <dialog class="ds-dialog" id="story" aria-labelledby="story-h"><div class="ds-stack">
+          <h3 class="ds-heading" id="story-h">The night the lanterns walked home</h3>
+          <p class="ds-caption">They found her asleep in a puddle behind the bakery. Nobody spoke. They sat down around the edge, turned themselves low, and kept her company until morning.</p>
+          <div class="ds-row"><button class="ds-btn ds-btn--primary" type="button" data-ds-close><span class="pro">Good night</span><span class="kid">Night night!</span></button></div>
+        </div></dialog>
+      </div>
+
+      <div class="under">
+        <div class="md-seg" role="group" aria-label="Scheme" id="scheme"><button type="button" value="0" aria-pressed="true">Daybreak</button><button type="button" value="1" aria-pressed="false">Deep Space</button></div>
+        <p id="schemeNote" hidden></p>
+        <pre class="code" tabindex="0" role="region" aria-label="What the picker changes"><code id="code"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="md-section">
+    <div class="md-wrap">
+      <h2 class="md-heading"><span class="pro">Why the buttons never break</span><span class="kid">Why it always works</span></h2>
+      <p class="md-lede"><span class="pro">The parts that are hard to get right are built once, in a core that has no look. A theme can only fill in values, so it cannot undo them.</span><span class="kid">The bones are always the same. Only the clothes change.</span></p>
+      <div class="layers">
+        <article class="md-card"><h3><span class="pro">Core</span><span class="kid">Bones</span></h3><p><span class="pro">Structure, states, keyboard and screen reader support, touch sizes and right-to-left layout. Choose "No theme" above to see it alone.</span><span class="kid">The part that makes buttons work for everybody, even if you cannot see the screen.</span></p></article>
+        <article class="md-card"><h3><span class="pro">Theme</span><span class="kid">Clothes</span></h3><p><span class="pro">One value for each role: page, card, main button, corner, shadow, heading. The build rejects a theme whose text misses WCAG 2.1 AA contrast.</span><span class="kid">The colors, the letters and the corners. They have to be easy to read, or they do not get in.</span></p></article>
+        <article class="md-card"><h3><span class="pro">Pattern</span><span class="kid">Toys</span></h3><p><span class="pro">What only one theme has, such as the Garland or the string of lights. A pattern stays behind when the theme changes.</span><span class="kid">Special things that belong to just one costume, like the twinkly lights.</span></p></article>
+      </div>
+      <div class="actions">
+        <a class="md-btn md-btn--primary" href="/design-system/core/"><span class="pro">Read how to make a theme</span><span class="kid">See all the pieces</span></a>
+        <a class="md-btn" href="https://github.com/sbmadhav/design-system" target="_blank" rel="noopener"><span class="pro">See the code on GitHub</span><span class="kid">See the code</span><span class="md-sr-only"> (opens in a new tab)</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="world ds-root" id="harbor" data-ds-theme="harbor" data-theme="light" data-follow="light dark" aria-labelledby="harbor-h">
+    <div class="md-wrap world-in">
+      <div class="ds-stack">
+        <div class="art" aria-hidden="true"><img src="/design-system/icons/bolt.svg" alt="" width="132" height="132" loading="lazy"></div>
+        <h2 class="ds-display" id="harbor-h">Harbor</h2>
+        <p class="ds-lede"><span class="pro">The look of this site. Cool slate, then coral, teal and amber, with chunky edges and a solid ledge under every control, so a button looks like something you can press.</span><span class="kid">The look of this very website! Big friendly buttons that squish when you press them.</span></p>
+        <p class="ds-heading say">Professional enough for recruiters, fun enough for kids.</p>
+        <div class="ds-row"><a class="ds-btn ds-btn--primary" href="/design-system/"><span class="pro">Open the Harbor reference</span><span class="kid">See all the Harbor pieces</span></a></div>
+      </div>
+      <div class="ds-stack">
+        <div class="pals">
+          <div class="pal ds-root" data-ds-theme="harbor" data-theme="light">
+            <h3 class="ds-title">Daybreak</h3>
+            <ul><li><i style="background:var(--ds-ground)"></i>Page</li><li><i style="background:var(--ds-card)"></i>Card</li><li><i style="background:var(--ds-text)"></i>Text</li><li><i style="background:var(--ds-primary)"></i>Main button</li><li><i style="background:var(--ds-tag)"></i>Label</li><li><i style="background:var(--ds-fill)"></i>Progress</li></ul>
+          </div>
+          <div class="pal ds-root" data-ds-theme="harbor" data-theme="dark">
+            <h3 class="ds-title">Deep Space</h3>
+            <ul><li><i style="background:var(--ds-ground)"></i>Page</li><li><i style="background:var(--ds-card)"></i>Card</li><li><i style="background:var(--ds-text)"></i>Text</li><li><i style="background:var(--ds-primary)"></i>Main button</li><li><i style="background:var(--ds-tag)"></i>Label</li><li><i style="background:var(--ds-fill)"></i>Progress</li></ul>
+          </div>
+        </div>
+        <div class="ds-card ds-stack">
+          <h3 class="ds-title"><span class="pro">Only in Harbor</span><span class="kid">Only here</span></h3>
+          <dl class="own"><div><dt>The shared header</dt><dd>The same bar on every page</dd></div><div><dt>Kid mode</dt><dd>Every line of copy, written twice</dd></div><div><dt>Bolt</dt><dd>The robot in the corner, and his speech bubble</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="world ds-root" id="kalvettu" data-ds-theme="kalvettu" data-theme="day" data-follow="day night" aria-labelledby="kalvettu-h">
+    <div class="md-wrap world-in">
+      <div class="ds-stack">
+        <div class="art" aria-hidden="true"><span class="kolam"></span></div>
+        <h2 class="ds-display" id="kalvettu-h">Kalvettu</h2>
+        <p class="ds-lede"><span class="pro">Named for words cut in stone. Palm leaf, granite, bronze and lamplight, for a two-thousand-year-old book of Tamil couplets. The headings are set in a serif that reads like an inscription.</span><span class="kid">It looks like words carved into a rock a very long time ago, with a warm lamp next to it.</span></p>
+        <p class="ds-heading say"><span lang="ta">அகர முதல எழுத்தெல்லாம் ஆதி பகவன் முதற்றே உலகு</span></p><p class="ds-caption"><span class="pro">The first couplet: as the letter A comes before all letters, so the first one comes before the world.</span><span class="kid">It says: A is the first letter, and everything has a beginning.</span></p>
+        <div class="ds-row"><a class="ds-btn ds-btn--primary" href="/design-system/kalvettu/"><span class="pro">Open the Kalvettu reference</span><span class="kid">See all the Kalvettu pieces</span></a></div>
+      </div>
+      <div class="ds-stack">
+        <div class="pals">
+          <div class="pal ds-root" data-ds-theme="kalvettu" data-theme="day">
+            <h3 class="ds-title">Day</h3>
+            <ul><li><i style="background:var(--ds-ground)"></i>Page</li><li><i style="background:var(--ds-card)"></i>Card</li><li><i style="background:var(--ds-text)"></i>Text</li><li><i style="background:var(--ds-primary)"></i>Main button</li><li><i style="background:var(--ds-tag)"></i>Label</li><li><i style="background:var(--ds-fill)"></i>Progress</li></ul>
+          </div>
+          <div class="pal ds-root" data-ds-theme="kalvettu" data-theme="night">
+            <h3 class="ds-title">Night</h3>
+            <ul><li><i style="background:var(--ds-ground)"></i>Page</li><li><i style="background:var(--ds-card)"></i>Card</li><li><i style="background:var(--ds-text)"></i>Text</li><li><i style="background:var(--ds-primary)"></i>Main button</li><li><i style="background:var(--ds-tag)"></i>Label</li><li><i style="background:var(--ds-fill)"></i>Progress</li></ul>
+          </div>
+        </div>
+        <div class="ds-card ds-stack">
+          <h3 class="ds-title"><span class="pro">Only in Kalvettu</span><span class="kid">Only here</span></h3>
+          <dl class="own"><div><dt>The Garland</dt><dd>Ten beads on a cord are one chapter</dd></div><div><dt>Leaf and word tiles</dt><dd>A couplet as words on palm-leaf strips</dd></div><div><dt>The Slab</dt><dd>A couplet as an inscription on granite</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="world ds-root" id="santa" data-ds-theme="santa" data-theme="night" data-follow="night" aria-labelledby="santa-h">
+    <div class="md-wrap world-in">
+      <div class="ds-stack">
+        <div class="art" aria-hidden="true"><svg viewBox="0 0 240 90" width="240" height="90"><path d="M4 8Q60 62 120 40T236 12" fill="none" stroke="var(--ds-text-soft)" stroke-width="2.4"/><path d="M36 32v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="36" cy="48" rx="8" ry="11" fill="var(--ds-primary)"/><path d="M74 45v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="74" cy="61" rx="8" ry="11" fill="var(--ds-tag)"/><path d="M112 42v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="112" cy="58" rx="8" ry="11" fill="var(--ds-fill)"/><path d="M150 33v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="150" cy="49" rx="8" ry="11" fill="var(--ds-primary)"/><path d="M188 26v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="188" cy="42" rx="8" ry="11" fill="var(--ds-tag)"/><path d="M222 17v7" stroke="var(--ds-text-soft)" stroke-width="5"/><ellipse cx="222" cy="33" rx="8" ry="11" fill="var(--ds-fill)"/></svg></div>
+        <h2 class="ds-display" id="santa-h">Call Santa</h2>
+        <p class="ds-lede"><span class="pro">A phone line to the North Pole. A pine-dark snowy night, cream cards with dark ink, and red pill buttons on a hard shadow. It is always night there, so it has one scheme.</span><span class="kid">A snowy night, warm cream cards and a big red button for calling Santa. It is always night at the North Pole!</span></p>
+        <p class="ds-heading say">Ho ho ho. Who is calling, please?</p>
+        <div class="ds-row"><a class="ds-btn ds-btn--primary" href="https://callfromnorthpole.live/" target="_blank" rel="noopener"><span class="pro">See Call Santa live</span><span class="kid">Go to the North Pole</span><span class="ds-sr-only"> (opens in a new tab)</span></a></div>
+      </div>
+      <div class="ds-stack">
+        <div class="pals">
+          <div class="pal ds-root" data-ds-theme="santa" data-theme="night">
+            <h3 class="ds-title">Night</h3>
+            <ul><li><i style="background:var(--ds-ground)"></i>Page</li><li><i style="background:var(--ds-card)"></i>Card</li><li><i style="background:var(--ds-text)"></i>Text</li><li><i style="background:var(--ds-primary)"></i>Main button</li><li><i style="background:var(--ds-tag)"></i>Label</li><li><i style="background:var(--ds-fill)"></i>Progress</li></ul>
+          </div>
+        </div>
+        <div class="ds-card ds-stack">
+          <h3 class="ds-title"><span class="pro">Only in Call Santa</span><span class="kid">Only here</span></h3>
+          <dl class="own"><div><dt>String of lights</dt><dd>Bulbs that hang from the bar and twinkle</dd></div><div><dt>Snowfall</dt><dd>Still stars and two slow layers of snow</dd></div><div><dt>Golden ticket</dt><dd>The six-digit code a family reads out on the call</dd></div></dl>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+                  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+  const $ = id => document.getElementById(id);
+  // Kid mode: shared with the home page through the same storage key
+  const kidBtn = $('kidBtn');
+  const setKid = on => { document.body.classList.toggle('kidmode', on); kidBtn.setAttribute('aria-checked', String(on)); store.set('kidmode', on ? '1' : '0'); };
+  kidBtn.addEventListener('click', () => setKid(!document.body.classList.contains('kidmode')));
+  const query = new URLSearchParams(location.search);
+  setKid(query.has('kid') || store.get('kidmode') === '1');
+
+  const stage = $('stage'), picks = [...$('picks').querySelectorAll('.pick')], scheme = $('scheme'), note = $('schemeNote');
+  const mq = matchMedia('(prefers-color-scheme: dark)');
+  const siteDark = () => (document.documentElement.dataset.theme || (mq.matches ? 'dark' : 'light')) === 'dark';
+  let theme = 'harbor', dark = siteDark();
+
+  // The stage differs from one theme to the next in these two attributes and nothing else
+  function dress() {
+    const pick = picks.find(p => p.value === theme);
+    const words = pick.dataset.words.split(' ').filter(Boolean), names = pick.dataset.names.split('|');
+    const word = words[dark ? 1 : 0] || words[0];
+    picks.forEach(p => p.setAttribute('aria-pressed', String(p === pick)));
+    if (theme === 'none') { stage.removeAttribute('data-ds-theme'); stage.removeAttribute('data-theme'); }
+    else { stage.dataset.dsTheme = theme; stage.dataset.theme = word; }
+    scheme.hidden = words.length < 2;
+    note.hidden = words.length > 1;
+    if (words.length > 1) [...scheme.children].forEach((b, i) => { b.textContent = names[i]; b.setAttribute('aria-pressed', String(i === (dark ? 1 : 0))); });
+    else note.textContent = theme === 'none' ? "Your browser's own colors and font." : 'Always night at the North Pole.';
+    const part = t => { const b = document.createElement('b'); b.textContent = t; return b; };
+    $('code').replaceChildren('<div class="ds-root"', ...(theme === 'none' ? [] : [' data-ds-theme="', part(theme), '" data-theme="', part(word), '"']), '>');
+  }
+  // The theme previews and bands follow the page's own sun and moon button
+  function follow() {
+    document.querySelectorAll('[data-follow]').forEach(el => {
+      const words = el.dataset.follow.split(' ');
+      el.dataset.theme = words[siteDark() ? 1 : 0] || words[0];
+    });
+  }
+
+  $('picks').addEventListener('click', e => {
+    const pick = e.target.closest('.pick');
+    if (!pick || pick.value === theme) return;
+    theme = pick.value;
+    stage.classList.remove('swap'); void stage.offsetWidth; stage.classList.add('swap');
+    dress();
+    const url = new URL(location.href);
+    if (theme === 'harbor') url.searchParams.delete('theme'); else url.searchParams.set('theme', theme);
+    history.replaceState(null, '', url);
+    if (window.siteTrack) window.siteTrack('themes/pick/' + theme, 'Themes: theme picked');
+  });
+  scheme.addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { dark = b.value === '1'; dress(); }
+  });
+  const sync = () => { dark = siteDark(); follow(); dress(); };
+  document.addEventListener('sitetheme', sync);
+  mq.addEventListener('change', sync);
+
+  let nights = 3;
+  $('night').addEventListener('click', () => {
+    nights = nights % 7 + 1;
+    $('bar').setAttribute('aria-valuenow', String(nights));
+    $('bar').firstElementChild.style.setProperty('--ds-value', Math.round(nights / 7 * 100) + '%');
+    $('count').textContent = `${nights} of 7 nights`;
+  });
+
+  const asked = query.get('theme');
+  if (picks.some(p => p.value === asked)) theme = asked;
+  sync();
+})();
+</script>
+<script src="/design-system/core/v/1.0.0/core.js" integrity="sha384-Jzz7zkAgfG0IDhJH5bu3RiLQPKNiETDYzqhqopr/J4g059KJpUwfMKuX6QGqoM+G" crossorigin="anonymous" defer></script>
+<script src="/design-system/v/2.1.0/header.js" integrity="sha384-nTm0mOyr+DuwSINMZKLkdbcMopN7QpSn5ZRW0ic3Zw9gBT5c6itkwqqJaXkVhkUn" crossorigin="anonymous" defer></script>
+<script src="/assets/explore.js" defer></script>
+<script src="/assets/analytics.js" defer></script>
+</body>
+</html>

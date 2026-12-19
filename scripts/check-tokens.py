@@ -29,7 +29,8 @@ PINNED = ROOT / "scripts" / "design-tokens.json"
 VENDORED = {name: ROOT / "scripts/design-system" / name
             for name in ("header.html", "music.html", "compose.py", "tokens.css", "components.css", "header.js")}
 VENDORED["tokens.json"] = PINNED
-PAGES = ["index.html", "404.html", "word-chain/index.html"]
+CORE = ROOT / "scripts/design-system/core"  # the headless core and its themes, which have their own releases
+PAGES = ["index.html", "404.html", "word-chain/index.html", "themes/index.html"]
 SITE = "https://sbmadhav.com/design-system"
 
 
@@ -37,6 +38,13 @@ def ds_version():
     m = re.search(r'^DS_VERSION = "([^"]+)"', (ROOT / "site-build.py").read_text(), re.M)
     if not m or not re.fullmatch(r"\d+\.\d+\.\d+", m.group(1)):
         sys.exit("check-tokens: no DS_VERSION (major.minor.patch) in site-build.py")
+    return m.group(1)
+
+
+def core_version():
+    m = re.search(r'^CORE_VERSION = "(\d+\.\d+\.\d+)"', (ROOT / "site-build.py").read_text(), re.M)
+    if not m:
+        sys.exit("check-tokens: no CORE_VERSION (major.minor.patch) in site-build.py")
     return m.group(1)
 
 
@@ -85,13 +93,15 @@ for page in PAGES:
 
 unfetched = []
 if "--upstream" in sys.argv:
-    for name, path in VENDORED.items():
-        url = f"{SITE}/v/{version}/{name}"
+    core = core_version()
+    published = [(f"{SITE}/v/{version}/{name}", path) for name, path in VENDORED.items()]
+    published += [(f"{SITE}/core/v/{core}/{p.relative_to(CORE).as_posix()}", p) for p in sorted(CORE.rglob("*")) if p.is_file()]
+    for url, path in published:
         try:
             live = fetch(url)
         except urllib.error.HTTPError as e:
             # The server answered: a missing versioned file is a real problem, not a network failure
-            problems.append(f"  {url} returned HTTP {e.code} (is {version} published, with {name}?)")
+            problems.append(f"  {url} returned HTTP {e.code} (is that version published, with {path.name}?)")
             continue
         except Exception as e:
             unfetched.append(f"  could not fetch {url}: {e}")
