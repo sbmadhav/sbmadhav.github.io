@@ -6,6 +6,7 @@ const DS = '2.1.0';
 const PAGES = [
   { name: 'home page', path: '/', nav: 5, music: true, end: '#modeToggle' },
   { name: '404 page', path: '/no-such-page-e2e/', nav: 0, music: false, end: '#kidBtn' },
+  { name: 'Themes page', path: '/themes/', nav: 0, music: false, end: '#kidBtn' },
   { name: 'Word Chain page', path: '/word-chain/', nav: 0, music: false, end: '#kidBtn' },
 ];
 
@@ -39,7 +40,7 @@ for (const p of PAGES) {
       await page.goto(p.path);
       const refs = await page.evaluate(() => [...document.querySelectorAll('link[rel="stylesheet"], script[src]')]
         .map(e => new URL((e as HTMLLinkElement).href || (e as HTMLScriptElement).src).pathname.replace(/\?.*$/, ''))
-        .filter(u => u.startsWith('/design-system/')));
+        .filter(u => u.startsWith('/design-system/') && !u.startsWith('/design-system/core/v/'))); // the themes page also pins the core (themes.spec.ts)
       expect(refs).toEqual([`/design-system/v/${DS}/tokens.css`, `/design-system/v/${DS}/components.css`, `/design-system/v/${DS}/header.js`]);
       // Subresource Integrity: each pinned file carries the sha384 of the published file (a wrong hash would block it)
       const sri = await page.evaluate(() => [...document.querySelectorAll('link[href*="/design-system/v/"], script[src*="/design-system/v/"]')]

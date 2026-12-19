@@ -8,7 +8,8 @@
     { href: '/state-of-voice-agents/', icon: 'voice', repo: 'state-of-voice-agents', pro: ['Voice agents at the front door', 'Monthly report on conversational voice agents in healthcare and banking'], kid: ['Talking robots', 'How robot phone helpers learn to listen and help'] },
     { href: '/word-chain/', icon: 'chain', repo: 'sbmadhav.github.io', pro: ['Word Chain', 'A word game you play out loud, for families on the move. In development'], kid: ['Word Chain', 'Say a word that starts with the last letter of mine'] },
     { href: 'https://learnvedicmath.com/', icon: 'math', pro: ['Learn Vedic Math', 'Speed tricks, practice and games for every age, at learnvedicmath.com'], kid: ['Vedic Math', 'Speed tricks, games, Stars and Boards'] },
-    { href: '/design-system/', icon: 'palette', repo: 'design-system', pro: ['Design system', 'Colors, type and components behind this site'], kid: ['Paint box', 'All the colors and shapes I use'] }
+    { href: '/design-system/', icon: 'palette', repo: 'design-system', pro: ['Design system', 'Colors, type and components behind this site'], kid: ['Paint box', 'All the colors and shapes I use'] },
+    { href: '/themes/', icon: 'swatch', repo: 'sbmadhav.github.io', pro: ['Themes', 'One design system, three looks. Switch them on a live app'], kid: ['Dress up', 'Give the same app three different costumes'] }
   ];
   const SECTIONS = [
     { href: '/#work', icon: 'agent', pro: 'About', kid: 'My jobs' },
@@ -32,6 +33,7 @@
     voice: `<rect x="9" y="3" width="6" height="11" rx="3" ${P}/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" ${P}/>`,
     chain: `<g transform="rotate(-40 12 12)" ${P}><rect x="2" y="8.5" width="11" height="7" rx="3.5"/><rect x="11" y="8.5" width="11" height="7" rx="3.5"/></g>`,
     home: `<path d="M4 11l8-7 8 7M6.5 9.5V20h11V9.5" ${P}/><path d="M10 20v-5h4v5" ${P}/>`,
+    swatch: `<path d="M4 4h6v13a3 3 0 0 1-6 0z" ${P}/><path d="M10 8.5l3.8-3.8 4.3 4.3-9 9M14.5 13H20v7H7" ${P}/><circle cx="7" cy="17" r="1" fill="currentColor"/>`,
     palette: `<path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.4-1.2-1.7-1.2-3 0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4C21 6.3 17 3 12 3z" ${P}/><circle cx="7.5" cy="11" r="1.3" fill="currentColor"/><circle cx="10" cy="7" r="1.3" fill="currentColor"/><circle cx="15" cy="7.2" r="1.3" fill="currentColor"/>`,
     agent: `<rect x="4" y="7" width="16" height="13" rx="4" ${P}/><path d="M12 7V4" ${P}/><circle cx="9" cy="13" r="1.4" fill="currentColor"/><circle cx="15" cy="13" r="1.4" fill="currentColor"/>`,
     brain: `<path d="M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 3 3V4zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-3 3V4z" ${P}/>`,

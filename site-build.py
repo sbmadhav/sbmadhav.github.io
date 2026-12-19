@@ -50,7 +50,13 @@ SCRIPTS = ["assets/app.js", "assets/explore.js", "assets/analytics.js"]
 # and the /design-system/v/<version>/ links in the pages, run `python3 site-build.py --compose`, review the diff.
 DS_VERSION = "2.1.0"
 DS_DIR = ROOT / "scripts" / "design-system"
-HEADER_PAGES = ["index.html", "404.html", "word-chain/index.html"]
+# The headless core and its themes have their own releases, /design-system/core/v/<CORE_VERSION>/. Only CORE_PAGES load
+# them. scripts/design-system/core/ holds byte-for-byte copies; to move, copy the new files and change CORE_VERSION,
+# the links and their hashes.
+CORE_VERSION = "1.0.0"
+CORE_RUNTIME = {"core.css": "link", "core.js": "script", "themes/harbor.css": "link", "themes/kalvettu.css": "link", "themes/santa.css": "link"}
+CORE_PAGES = ["themes/index.html"]
+HEADER_PAGES = ["index.html", "404.html", "word-chain/index.html", "themes/index.html"]
 
 h = lambda b: hashlib.sha256(b).hexdigest()[:10]
 
@@ -225,27 +231,33 @@ def check_design_system(files):
     if pinned != DS_VERSION:
         fail(f"scripts/design-tokens.json is design system {pinned}, DS_VERSION is {DS_VERSION}")
     base = f"/design-system/v/{DS_VERSION}/"
+    core_base = f"/design-system/core/v/{CORE_VERSION}/"
     for f in [f for f in files if f.endswith(".html")]:
         parser = Tags()
         parser.feed((ROOT / f).read_text())
-        seen = {}
+        seen, seen_core = {}, {}
         for tag, a, line in parser.tags:
             url = (a.get("href") if tag == "link" else a.get("src")) or ""
             if not url.startswith("/design-system/") or url.startswith("/design-system/icons/"):
                 continue
-            name = url.rsplit("/", 1)[-1]
-            if not url.startswith(base) or name not in DS_RUNTIME:
-                fail(f"{f}:{line} loads {url}; pages load only tokens.css, components.css and header.js from {base}")
-            if DS_RUNTIME[name] != tag or (tag == "link" and a.get("rel") != "stylesheet") or (tag == "script" and "defer" not in a):
-                fail(f"{f}:{line} {name} must be a " + ('<link rel="stylesheet">' if DS_RUNTIME[name] == "link" else "<script defer>"))
-            want = sri((DS_DIR / name).read_bytes())
+            core = f in CORE_PAGES and url.startswith(core_base)
+            name = url[len(core_base):] if core else url.rsplit("/", 1)[-1]
+            runtime, folder, count = (CORE_RUNTIME, DS_DIR / "core", seen_core) if core else (DS_RUNTIME, DS_DIR, seen)
+            if not (core or url == base + name) or name not in runtime:
+                fail(f"{f}:{line} loads {url}; pages load only tokens.css, components.css and header.js from {base}"
+                     f" (and {', '.join(CORE_PAGES)} the core and its themes from {core_base})")
+            if runtime[name] != tag or (tag == "link" and a.get("rel") != "stylesheet") or (tag == "script" and "defer" not in a):
+                fail(f"{f}:{line} {name} must be a " + ('<link rel="stylesheet">' if runtime[name] == "link" else "<script defer>"))
+            want = sri((folder / name).read_bytes())
             if a.get("integrity") != want or a.get("crossorigin") != "anonymous":
-                fail(f'{f}:{line} {name} needs integrity="{want}" crossorigin="anonymous" (the hash of scripts/design-system/{name})')
-            seen[name] = seen.get(name, 0) + 1
+                fail(f'{f}:{line} {name} needs integrity="{want}" crossorigin="anonymous" (the hash of {(folder / name).relative_to(ROOT)})')
+            count[name] = count.get(name, 0) + 1
         # Pages with the shared header need all three (header.js runs its theme button); any other page that
         # loads the design system needs each exactly once too
         if (seen or f in HEADER_PAGES) and seen != {n: 1 for n in DS_RUNTIME}:
             fail(f"{f} must load each of {', '.join(DS_RUNTIME)} from {base} exactly once (found {seen})")
+        if f in CORE_PAGES and seen_core != {n: 1 for n in CORE_RUNTIME}:
+            fail(f"{f} must load each of {', '.join(CORE_RUNTIME)} from {core_base} exactly once (found {seen_core})")
     for page in HEADER_PAGES:
         if page not in files:
             fail(f"{page} is missing")
