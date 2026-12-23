@@ -204,6 +204,16 @@ html.motion-paused dialog.xpm[open]{animation:none}html.motion-paused .xp-page,h
   const btn = document.getElementById('exploreBtn');
   if (!btn) return;
   btn.setAttribute('aria-haspopup', 'dialog');
+  // In kid mode the button reads "Star map", so its accessible name has to contain those words too
+  // (WCAG 2.5.3 Label in Name: voice control users say what they see). The page's own aria-label is kept otherwise.
+  const kidLabel = btn.querySelector('.kid');
+  if (kidLabel) {
+    const proName = btn.getAttribute('aria-label') || 'Explore all pages';
+    const syncName = () => btn.setAttribute('aria-label',
+      document.body.classList.contains('kidmode') ? `${kidLabel.textContent.trim()}: explore all pages` : proName);
+    syncName();
+    new MutationObserver(syncName).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+  }
   btn.addEventListener('click', () => {
     if (window.siteTrack) window.siteTrack('explore/open', 'Explore menu opened');
     dlg = dlg || build();
