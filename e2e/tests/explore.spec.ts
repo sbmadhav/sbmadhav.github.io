@@ -40,6 +40,24 @@ test.describe('Explore menu', () => {
     if (browserName !== 'webkit') await expect(btn).toBeFocused();
   });
 
+  for (const path of ['/', '/word-chain/', '/themes/', '/no-such-page-e2e/']) {
+    test(`the button's name contains the words on it, also in kid mode (WCAG 2.5.3): ${path}`, async ({ page }) => {
+      await page.goto(path);
+      const btn = page.locator('#exploreBtn');
+      await expect(btn).toHaveAccessibleName('Explore all pages');
+      await expect(btn.locator('.pro')).toHaveText('Explore');
+
+      await page.goto(`${path}?kid`);
+      await expect(page.locator('body')).toHaveClass(/kidmode/);
+      await expect(btn.locator('.kid')).toHaveText('Star map');
+      await expect(btn).toHaveAccessibleName('Star map: explore all pages');
+
+      // The switch changes the name along with the words
+      await page.locator('.md-header-end .md-switch[role="switch"]').click();
+      await expect(btn).toHaveAccessibleName('Explore all pages');
+    });
+  }
+
   test('the focus ring inside the menu uses the focus token (3:1 against the ground), not a fill', async ({ page, browserName }) => {
     test.skip(browserName === 'webkit', 'Safari does not move focus to buttons with Tab by default');
     await page.goto('/');
